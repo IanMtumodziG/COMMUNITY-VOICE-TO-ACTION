@@ -1,0 +1,357 @@
+/* ── Notifications (M06) ── */
+
+.notif-page {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.notif-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.notif-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.notif-subtitle {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 0.1rem;
+}
+
+.notif-mark-all {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.notif-mark-all:hover {
+  background: var(--accent-soft);
+  border-color: var(--primary);
+}
+
+/* ── Filters ── */
+.notif-filters {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.notif-filter-btn {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.notif-filter-btn:hover {
+  border-color: var(--primary-mid);
+  color: var(--ink);
+}
+
+.notif-filter-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ── Notification list ── */
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: var(--white);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.notif-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.notif-item:last-child {
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+}
+
+.notif-item:only-child {
+  border-radius: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-item:hover {
+  background: var(--surface-subtle);
+}
+
+.notif-item.unread {
+  background: var(--accent-soft);
+}
+
+.notif-item.unread:hover {
+  background: var(--accent-soft-strong);
+}
+
+.notif-item-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+
+.notif-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+}
+
+.notif-item.unread .notif-item-title {
+  color: var(--primary-deep);
+}
+
+.notif-item-message {
+  font-size: 13px;
+  color: var(--muted-strong);
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+
+.notif-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.notif-item-ref {
+  font-size: 11.5px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.notif-item-time {
+  font-size: 12px;
+  color: var(--placeholder);
+}
+
+.notif-item-actions {
+  flex-shrink: 0;
+}
+
+.notif-action-btn {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.notif-action-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── Loading / empty ── */
+.notif-loading,
+.notif-empty {
+  text-align: center;
+  padding: 2.25rem 1rem;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ── Pagination ── */
+.notif-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.notif-page-info {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── Bell badge (topbar) ── */
+.shell-bell-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.shell-bell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border: none;
+  background: none;
+  color: var(--muted-strong);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.shell-bell-btn:hover {
+  color: var(--primary);
+  background: var(--accent-soft);
+}
+
+.shell-bell-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ── Report updates section (on report detail) ── */
+.report-updates-section {
+  margin-top: 0.75rem;
+}
+
+.report-updates-section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.report-incident-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft-strong);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.report-incident-ref {
+  font-family: 'Consolas', 'SF Mono', monospace;
+  font-size: 12px;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.report-incident-title {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 0.1rem;
+}
+
+.report-incident-status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.report-update-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.report-update-item {
+  border-left: 3px solid var(--accent-light);
+  padding: 0.4rem 0.65rem;
+}
+
+.report-update-type {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+}
+
+.report-update-summary {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  margin-top: 0.1rem;
+}
+
+.report-update-date {
+  font-size: 12px;
+  color: var(--placeholder);
+  margin-top: 0.1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .notif-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .notif-item {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .notif-item-message {
+    font-size: 12.5px;
+  }
+}

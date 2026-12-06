@@ -1,0 +1,326 @@
+:root {
+  /* Brand — kept on the existing blue */
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-deep: #172554;
+  --primary-mid: #3B82F6;
+  --accent-soft: #EFF6FF;
+  --accent-soft-strong: #DBEAFE;
+  --accent-light: #93C5FD;
+
+  /* Neutrals */
+  --ink: #0F172A;
+  --ink-soft: #1E293B;
+  --muted: #475569;
+  --muted-strong: #334155;
+  --placeholder: #94A3B8;
+  --surface: #F5F8FF;
+  --surface-subtle: #FAFCFF;
+  --page-bg: #FFFFFF;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --white: #FFFFFF;
+
+  /* Semantic status */
+  --status-info-bg: #E0F2FE;
+  --status-info: #0369A1;
+  --status-warning-bg: #FEF3C7;
+  --status-warning: #92400E;
+  --status-danger-bg: #FEE2E2;
+  --status-danger: #991B1B;
+  --status-success-bg: #DCFCE7;
+  --status-success: #166534;
+
+  /* Error */
+  --error-bg: #FEF2F2;
+  --error: #B91C1C;
+  --error-border: #FECACA;
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shared neutral scale used by analytics and operational tables */
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-400: #94A3B8;
+  --gray-500: #64748B;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1E293B;
+  --gray-900: #0F172A;
+  --primary-50: #EFF6FF;
+  --primary-100: #DBEAFE;
+  --primary-700: #1D4ED8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 90px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-soft-strong);
+  color: var(--primary-deep);
+}
+
+/* Auth pages */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: var(--surface);
+}
+
+.auth-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid var(--border-strong);
+}
+
+.auth-card h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+
+.auth-subtitle {
+  color: var(--muted);
+  margin-bottom: 1.35rem;
+  font-size: 13.5px;
+}
+
+.auth-card label {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.auth-card input,
+.auth-card select {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  margin-top: 0.3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.15s;
+}
+
+.auth-card input::placeholder {
+  color: var(--placeholder);
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+  outline: 2px solid var(--accent-soft-strong);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+.auth-card button[type="submit"] {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.4rem;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.auth-card button[type="submit"]:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.auth-card button[type="submit"]:disabled {
+  background: var(--placeholder);
+  cursor: not-allowed;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.auth-link a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  background: var(--error-bg);
+  color: var(--error);
+  padding: 0.7rem 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 13px;
+  border: 1px solid var(--error-border);
+}
+
+/* Shared professional layout and responsive rules */
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+.shell-content > * {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.btn-primary,
+.btn-outline,
+.auth-card button,
+.report-card button,
+.mod-search-btn,
+.mod-back-btn {
+  min-height: 38px;
+}
+
+.mod-table-wrap,
+.analytics-table-wrap,
+.audit-table-wrap,
+.feedback-table-wrap,
+.institutional-table-wrap,
+.notifications-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  -webkit-overflow-scrolling: touch;
+}
+
+.mod-table-wrap table,
+.analytics-table-wrap table,
+.audit-table-wrap table,
+.feedback-table-wrap table,
+.institutional-table-wrap table,
+.notifications-table-wrap table {
+  margin: 0;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .shell-content {
+    max-width: 100%;
+  }
+
+  .mod-filters,
+  .analytics-filters,
+  .audit-filters,
+  .fbmod-filters,
+  .institutional-filters,
+  .notification-filters {
+    align-items: stretch;
+  }
+
+  .mod-review-layout,
+  .analytics-two-col,
+  .analytics-comparison,
+  .institutional-layout,
+  .fbdetail-layout,
+  .feedback-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 13.5px;
+  }
+
+  .shell-content {
+    padding: 0.75rem !important;
+  }
+
+  .shell-topbar {
+    height: 52px;
+  }
+
+  .dash-welcome,
+  .reports-header,
+  .mod-header,
+  .institutional-header,
+  .analytics-header,
+  .fbmod-header {
+    align-items: flex-start;
+  }
+
+  .dash-stats,
+  .analytics-metrics,
+  .mod-stats,
+  .institutional-stats,
+  .fbmod-stats,
+  .feedback-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-engines,
+  .analytics-comparison,
+  .analytics-fb-grid,
+  .analytics-perf-grid,
+  .detail-fields,
+  .mod-fields,
+  .institutional-fields,
+  .fbdetail-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .mod-table th,
+  .mod-table td,
+  .analytics-table th,
+  .analytics-table td,
+  .audit-table th,
+  .audit-table td {
+    white-space: nowrap;
+  }
+}

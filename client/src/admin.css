@@ -1,0 +1,387 @@
+/* ===== User Management — Admin Pages ===== */
+
+.admin-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--gray-900);
+}
+
+.admin-sub {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin: 0.2rem 0 0;
+}
+
+.admin-create-btn {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.admin-create-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* --- Role summary chips --- */
+.admin-role-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-role-chip {
+  font-size: 13px;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--gray-100);
+}
+
+.admin-role-count {
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-right: 0.25rem;
+}
+
+/* --- Create staff form --- */
+.admin-form-card {
+  background: #fff;
+  border: 1px solid var(--gray-100);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-form-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 0.25rem;
+}
+
+.admin-form-note {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin: 0 0 1rem;
+}
+
+.admin-form-error {
+  font-size: 13px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.admin-form-success {
+  font-size: 13px;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.admin-form-grid label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.admin-form-grid input,
+.admin-form-grid select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--gray-700);
+  box-sizing: border-box;
+}
+
+.admin-form-grid input:focus,
+.admin-form-grid select:focus {
+  outline: none;
+  border-color: var(--primary);
+  outline: 2px solid var(--accent-soft-strong);
+  outline-offset: 1px;
+}
+
+.admin-form-grid input::placeholder {
+  color: var(--gray-400);
+}
+
+.admin-required {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 400;
+}
+
+.admin-form-actions {
+  margin-top: 1rem;
+  text-align: right;
+}
+
+.admin-form-actions button {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.admin-form-actions button:hover {
+  background: var(--primary-dark);
+}
+
+.admin-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* --- Users table --- */
+.admin-loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 14px;
+  color: var(--gray-500);
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--gray-100);
+  border-radius: 10px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gray-500);
+  border-bottom: 2px solid var(--gray-100);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.55rem 0.75rem;
+  color: var(--gray-700);
+  border-bottom: 1px solid var(--gray-50);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td {
+  background: var(--gray-50);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-name-cell {
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.admin-date-cell {
+  font-size: 12px;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+/* --- Role badges --- */
+.admin-role-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.admin-role-badge.admin {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.admin-role-badge.moderator {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.admin-role-badge.institutional_staff {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.admin-role-badge.resident {
+  background: var(--gray-100);
+  color: var(--gray-600);
+}
+
+/* --- Inline edit --- */
+.admin-inline-select {
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--gray-700);
+}
+
+.admin-edit-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.admin-edit-btn,
+.admin-save-btn,
+.admin-cancel-btn {
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  color: var(--gray-600);
+  transition: background 0.12s, color 0.12s;
+}
+
+.admin-edit-btn:hover {
+  background: var(--gray-50);
+  color: var(--gray-800);
+}
+
+.admin-save-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.admin-save-btn:hover {
+  background: var(--primary-dark);
+}
+
+.admin-save-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.admin-cancel-btn:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+/* --- Pagination --- */
+.admin-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.admin-pagination button {
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--gray-700);
+  cursor: pointer;
+}
+
+.admin-pagination button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.admin-page-info {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* --- Responsive --- */
+@media (max-width: 860px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-role-summary {
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-page {
+    padding: 1rem 0.5rem 2rem;
+  }
+
+  .admin-header {
+    flex-direction: column;
+  }
+
+  .admin-table th:nth-child(5),
+  .admin-table td:nth-child(5) {
+    display: none;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "community-voice-to-action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Community-centred water-service reporting and accountability platform",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev --workspace=client",
+    "build:client": "npm run build --workspace=client",
+    "lint": "npm run lint --workspace=client",
+    "typecheck": "npm run typecheck --workspace=client"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23"
+  }
+}

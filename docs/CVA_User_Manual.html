@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Voice to Action — User Manual</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; line-height: 1.65; font-size: 11pt; }
+  .cover { page-break-after: always; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 90vh; text-align: center; }
+  .cover h1 { font-size: 28pt; color: #0f4c81; margin-bottom: 0.3em; }
+  .cover .subtitle { font-size: 14pt; color: #475569; margin-bottom: 2em; }
+  .cover .meta { font-size: 10pt; color: #64748b; line-height: 1.8; }
+  .toc { page-break-after: always; }
+  .toc h2 { font-size: 18pt; color: #0f4c81; margin-bottom: 1em; border-bottom: 2px solid #0f4c81; padding-bottom: 0.3em; }
+  .toc ul { list-style: none; }
+  .toc li { padding: 0.35em 0; border-bottom: 1px dotted #cbd5e1; }
+  .toc li a { text-decoration: none; color: #1e293b; }
+  .toc li span { float: right; color: #64748b; }
+  h2 { font-size: 16pt; color: #0f4c81; margin: 1.5em 0 0.5em; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.25em; page-break-after: avoid; }
+  h3 { font-size: 13pt; color: #1e40af; margin: 1.2em 0 0.4em; page-break-after: avoid; }
+  h4 { font-size: 11pt; color: #334155; margin: 0.8em 0 0.3em; }
+  p { margin: 0.5em 0; text-align: justify; }
+  ul, ol { margin: 0.5em 0 0.5em 1.5em; }
+  li { margin: 0.25em 0; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8em 0; font-size: 10pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 0.4em 0.6em; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f4c81; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 0.6em 1em; margin: 0.8em 0; border-radius: 0 6px 6px 0; font-size: 10pt; }
+  .warning { background: #fef3c7; border-left: 4px solid #d97706; padding: 0.6em 1em; margin: 0.8em 0; border-radius: 0 6px 6px 0; font-size: 10pt; }
+  .step { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.8em 1em; margin: 0.5em 0; }
+  .step-num { display: inline-block; background: #0f4c81; color: #fff; width: 1.5em; height: 1.5em; text-align: center; border-radius: 50%; font-weight: 700; font-size: 10pt; line-height: 1.5em; margin-right: 0.5em; }
+  code { background: #f1f5f9; padding: 0.1em 0.3em; border-radius: 3px; font-size: 10pt; }
+  .footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #e2e8f0; font-size: 9pt; color: #94a3b8; text-align: center; }
+  @media print { .no-print { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover">
+  <h1>Community Voice to Action</h1>
+  <div class="subtitle">User Manual &amp; Operating Guide</div>
+  <div style="width:80px; height:4px; background:#0f4c81; margin: 1em auto;"></div>
+  <div class="meta">
+    <strong>Version 1.0</strong><br>
+    December 2026<br><br>
+    <strong>Pilot Communities:</strong> Manase &amp; Nancholi, Blantyre, Malawi<br>
+    <strong>Proposed Institutional Stakeholder:</strong> Blantyre Water Board<br><br>
+    Water-Service Issue Reporting, Tracking &amp; Accountability Platform
+  </div>
+</div>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li><a href="#s1">1. Introduction &amp; Purpose</a></li>
+    <li><a href="#s2">2. System Overview</a></li>
+    <li><a href="#s3">3. Getting Started</a></li>
+    <li><a href="#s4">4. For Residents — Reporting Issues</a></li>
+    <li><a href="#s5">5. For Residents — Tracking &amp; Feedback</a></li>
+    <li><a href="#s6">6. Guest Reporting (Without an Account)</a></li>
+    <li><a href="#s7">7. For Moderators — Review &amp; Moderation</a></li>
+    <li><a href="#s8">8. For Institutional Staff — Incident Response</a></li>
+    <li><a href="#s9">9. For Administrators</a></li>
+    <li><a href="#s10">10. Issues Map</a></li>
+    <li><a href="#s11">11. Notifications</a></li>
+    <li><a href="#s12">12. Account Settings</a></li>
+    <li><a href="#s13">13. Language Switching (English / Chichewa)</a></li>
+    <li><a href="#s14">14. Security &amp; Privacy</a></li>
+    <li><a href="#s15">15. Troubleshooting &amp; FAQ</a></li>
+    <li><a href="#s16">16. Emergency Contacts</a></li>
+    <li><a href="#s17">17. Glossary</a></li>
+  </ul>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h2 id="s1">1. Introduction &amp; Purpose</h2>
+
+<p>Community Voice to Action (CVA) is a civic technology platform designed to enable residents of Manase and Nancholi communities in Blantyre, Malawi, to report water-service issues directly to the institutions responsible for resolving them.</p>
+
+<p>The platform creates a transparent, traceable feedback loop between community members and service providers. Every report receives a unique reference number, passes through a structured review and verification process, and can be tracked from submission through to resolution and community confirmation.</p>
+
+<h3>Key Objectives</h3>
+<ul>
+  <li><strong>Accessibility:</strong> Enable any resident with a mobile phone or computer to report water-service problems</li>
+  <li><strong>Transparency:</strong> Every report follows a traceable path with status updates at each stage</li>
+  <li><strong>Accountability:</strong> Institutions respond to verified incidents and residents confirm whether issues are truly resolved</li>
+  <li><strong>Community-centred:</strong> Trained community moderators verify reports before they reach institutional staff</li>
+</ul>
+
+<div class="warning">
+  <strong>Important:</strong> CVA is not an emergency service. For immediate dangers to life or health, contact the National Emergency line at <strong>997</strong> or Blantyre Water Board at <strong>+265 1 872 000</strong>.
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h2 id="s2">2. System Overview</h2>
+
+<h3>2.1 User Roles</h3>
+<p>CVA uses four distinct roles, each with specific permissions:</p>
+
+<table>
+  <tr><th>Role</th><th>Who</th><th>Main Functions</th></tr>
+  <tr>
+    <td><strong>Resident</strong></td>
+    <td>Community members in Manase or Nancholi</td>
+    <td>Submit reports, add photos and locations, track progress, provide resolution feedback</td>
+  </tr>
+  <tr>
+    <td><strong>Moderator</strong></td>
+    <td>Trained community volunteers</td>
+    <td>Review and verify reports, request clarification, link reports to incidents, manage the review queue, submit assisted reports on behalf of residents</td>
+  </tr>
+  <tr>
+    <td><strong>Institutional Staff</strong></td>
+    <td>Blantyre Water Board / City Council personnel</td>
+    <td>Respond to incidents (acknowledge, investigate, plan, resolve), provide progress updates</td>
+  </tr>
+  <tr>
+    <td><strong>Administrator</strong></td>
+    <td>Platform administrators</td>
+    <td>All of the above plus user management, analytics, system configuration</td>
+  </tr>
+</table>
+
+<h3>2.2 Report Lifecycle</h3>
+<p>Every report passes through a structured workflow:</p>
+
+<table>
+  <tr><th>Stage</th><th>Status</th><th>What Happens</th></tr>
+  <tr><td>1</td><td>Submitted</td><td>Resident submits a report and receives a reference number</td></tr>
+  <tr><td>2</td><td>In Review</td><td>A moderator examines the report for accuracy and completeness</td></tr>
+  <tr><td>3</td><td>Clarification Requested</td><td>(If needed) Moderator asks the resident for more information</td></tr>
+  <tr><td>4</td><td>Verified</td><td>Moderator confirms the report is accurate and actionable</td></tr>
+  <tr><td>5</td><td>Linked</td><td>Report is linked to an existing or new incident for institutional response</td></tr>
+  <tr><td>6</td><td>In Progress</td><td>Institution is actively working on the issue</td></tr>
+  <tr><td>7</td><td>Resolved</td><td>Institution reports the issue has been addressed</td></tr>
+  <tr><td>8</td><td>Closed</td><td>Resident provides feedback confirming resolution (or flags it as unresolved)</td></tr>
+</table>
+
+<h3>2.3 Issue Categories</h3>
+<p>CVA supports seven water-service issue categories:</p>
+<ol>
+  <li><strong>Water supply interruption</strong> — No water or very low pressure in the area</li>
+  <li><strong>Burst pipe</strong> — A pipe has burst and water is leaking or flooding</li>
+  <li><strong>Water leakage</strong> — Slow or steady leak from infrastructure</li>
+  <li><strong>Damaged infrastructure</strong> — Broken tap, valve, meter, or other fitting</li>
+  <li><strong>Water point problem</strong> — Communal water point not functioning</li>
+  <li><strong>Maintenance issue</strong> — Scheduled or unscheduled maintenance needed</li>
+  <li><strong>Other concern</strong> — Water-related issue not covered above</li>
+</ol>
+
+<!-- ============ SECTION 3 ============ -->
+<h2 id="s3">3. Getting Started</h2>
+
+<h3>3.1 Accessing CVA</h3>
+<p>CVA is a web-based application that works on any modern browser — mobile phones, tablets, or computers. No app store download is required.</p>
+
+<div class="note">
+  <strong>Progressive Web App (PWA):</strong> On mobile devices, you can add CVA to your home screen for a native app-like experience. When you visit the site, your browser may prompt you to "Add to Home Screen". This allows offline access to previously loaded pages.
+</div>
+
+<h3>3.2 Creating an Account</h3>
+<div class="step"><span class="step-num">1</span> Open the CVA website and click <strong>"Report an Issue"</strong> or <strong>"Register"</strong></div>
+<div class="step"><span class="step-num">2</span> Fill in your details:
+  <ul>
+    <li><strong>Full Name</strong> — Your real name (used by moderators to contact you)</li>
+    <li><strong>Email</strong> — Required for login and notifications</li>
+    <li><strong>Phone Number</strong> — Optional but recommended for SMS notifications</li>
+    <li><strong>Community</strong> — Select Manase or Nancholi from the dropdown</li>
+    <li><strong>Password</strong> — At least 8 characters; you will need to confirm it</li>
+  </ul>
+</div>
+<div class="step"><span class="step-num">3</span> Read the <strong>Data &amp; Privacy Notice</strong> and tick the consent checkbox</div>
+<div class="step"><span class="step-num">4</span> Click <strong>"Create Account"</strong></div>
+<div class="step"><span class="step-num">5</span> You will be redirected to your dashboard, ready to submit your first report</div>
+
+<h3>3.3 Signing In</h3>
+<div class="step"><span class="step-num">1</span> Click <strong>"Sign In"</strong> from the navigation bar</div>
+<div class="step"><span class="step-num">2</span> Enter your email and password</div>
+<div class="step"><span class="step-num">3</span> If Two-Factor Authentication (MFA) is enabled on your account, a 6-digit code will be sent to your email. Enter it on the verification screen</div>
+<div class="step"><span class="step-num">4</span> Click <strong>"Sign In"</strong> to access your dashboard</div>
+
+<!-- ============ SECTION 4 ============ -->
+<h2 id="s4">4. For Residents — Reporting Issues</h2>
+
+<h3>4.1 Submitting a New Report</h3>
+<div class="step"><span class="step-num">1</span> From your dashboard, click <strong>"Submit a Report"</strong> in the sidebar or the top-right button</div>
+<div class="step"><span class="step-num">2</span> Select the <strong>Issue Category</strong> that best describes the problem (e.g., "Burst pipe", "Water supply interruption")</div>
+<div class="step"><span class="step-num">3</span> Select the <strong>Community / Area</strong> where the issue is located</div>
+<div class="step"><span class="step-num">4</span> Write a <strong>Description</strong> of the problem:
+  <ul>
+    <li>When did it start?</li>
+    <li>How does it affect the area?</li>
+    <li>How many people are affected?</li>
+    <li>Any other relevant details</li>
+  </ul>
+  <em>Minimum 10 characters, maximum 5,000 characters</em>
+</div>
+<div class="step"><span class="step-num">5</span> Enter a <strong>Nearby Landmark</strong> — describe a recognisable location so the issue can be found (e.g., "Near the community health centre, opposite the local market")</div>
+<div class="step"><span class="step-num">6</span> Optionally enter <strong>Contact Information</strong> — a phone number or alternative way to reach you. This is only visible to authorised CVA staff</div>
+<div class="step"><span class="step-num">7</span> Click <strong>"Submit Report"</strong></div>
+
+<h3>4.2 After Submission</h3>
+<p>Upon successful submission, you will see:</p>
+<ul>
+  <li>A confirmation screen with your unique <strong>Reference Number</strong> (e.g., CVA-20261205-A1B2C3)</li>
+  <li>A summary of your report details</li>
+  <li>Three action buttons:
+    <ul>
+      <li><strong>"Add Location / Photos"</strong> — Opens the report detail page to add GPS coordinates or photos</li>
+      <li><strong>"View My Reports"</strong> — See all your submitted reports</li>
+      <li><strong>"Submit Another"</strong> — Start a new report</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="note">
+  <strong>Save your reference number!</strong> You need it to track the report without signing in. You can also find it later under "My Reports" in the sidebar.
+</div>
+
+<h3>4.3 Adding Location (GPS or Map Pin)</h3>
+<p>After submitting, you can add a precise location to help responders find the issue:</p>
+
+<h4>Option A — GPS (Automatic)</h4>
+<div class="step"><span class="step-num">1</span> On the report detail page, find the <strong>Location</strong> section</div>
+<div class="step"><span class="step-num">2</span> Click <strong>"Use My GPS Location"</strong></div>
+<div class="step"><span class="step-num">3</span> Your browser will ask for permission to access your location — click <strong>Allow</strong></div>
+<div class="step"><span class="step-num">4</span> The GPS coordinates and accuracy are captured automatically</div>
+
+<h4>Option B — Map Pin (Manual)</h4>
+<div class="step"><span class="step-num">1</span> Click <strong>"Select on Map"</strong></div>
+<div class="step"><span class="step-num">2</span> An interactive map of Blantyre appears</div>
+<div class="step"><span class="step-num">3</span> Click or tap on the map to place a pin at the issue location</div>
+<div class="step"><span class="step-num">4</span> Click <strong>"Confirm Location"</strong> to save</div>
+
+<h3>4.4 Adding Photo Evidence</h3>
+<p>You can attach up to 5 photos to each report as evidence:</p>
+<div class="step"><span class="step-num">1</span> On the report detail page, find the <strong>Photo Evidence</strong> section</div>
+<div class="step"><span class="step-num">2</span> Click <strong>"Add Photo"</strong></div>
+<div class="step"><span class="step-num">3</span> Select an image file from your device or take a photo (on mobile, the camera opens directly)</div>
+<div class="step"><span class="step-num">4</span> The photo uploads automatically with a progress indicator</div>
+<div class="step"><span class="step-num">5</span> To remove a photo, click the <strong>X</strong> button on its thumbnail</div>
+
+<div class="note">
+  <strong>Photo requirements:</strong> JPEG, PNG, or WebP format. Maximum 5 MB per photo. Maximum 5 photos per report.
+</div>
+
+<!-- ============ SECTION 5 ============ -->
+<h2 id="s5">5. For Residents — Tracking &amp; Feedback</h2>
+
+<h3>5.1 Tracking with Reference Number (No Login Required)</h3>
+<div class="step"><span class="step-num">1</span> From the landing page, scroll to <strong>"Track Your Report"</strong> or click <strong>"Track"</strong> in the navigation</div>
+<div class="step"><span class="step-num">2</span> Enter your reference number (e.g., CVA-20261205-A1B2C3)</div>
+<div class="step"><span class="step-num">3</span> Click <strong>"Track Report"</strong></div>
+<div class="step"><span class="step-num">4</span> You will see: the current status, category, community, landmark, submission date, and a visual timeline showing progress</div>
+
+<h3>5.2 Viewing All My Reports (Login Required)</h3>
+<div class="step"><span class="step-num">1</span> Sign in and click <strong>"My Reports"</strong> in the sidebar</div>
+<div class="step"><span class="step-num">2</span> You will see a list of all your reports with their current status</div>
+<div class="step"><span class="step-num">3</span> Click on any report to see full details, location, photos, clarification requests, incident updates, and feedback options</div>
+
+<h3>5.3 Responding to Clarification Requests</h3>
+<p>If a moderator needs more information about your report:</p>
+<div class="step"><span class="step-num">1</span> You will receive a notification (in-app, and by email/SMS if enabled)</div>
+<div class="step"><span class="step-num">2</span> Open the report detail page</div>
+<div class="step"><span class="step-num">3</span> Find the <strong>Clarification Requests</strong> section showing the moderator's question</div>
+<div class="step"><span class="step-num">4</span> Type your response (minimum 5 characters) and click <strong>"Send Response"</strong></div>
+
+<h3>5.4 Providing Resolution Feedback</h3>
+<p>When an institution marks your issue as resolved, you can confirm whether it was actually fixed:</p>
+<div class="step"><span class="step-num">1</span> Open the report detail page</div>
+<div class="step"><span class="step-num">2</span> Find the <strong>Resolution Feedback</strong> section at the bottom</div>
+<div class="step"><span class="step-num">3</span> You will see a summary of the institutional resolution (what actions they took, when)</div>
+<div class="step"><span class="step-num">4</span> Select one of four outcomes:
+  <ul>
+    <li><strong>Resolved</strong> — The problem has been addressed</li>
+    <li><strong>Unresolved</strong> — The problem has not been resolved</li>
+    <li><strong>Partly Improved</strong> — Situation improved but not fully resolved</li>
+    <li><strong>Recurring</strong> — Problem returned after the reported resolution</li>
+  </ul>
+</div>
+<div class="step"><span class="step-num">5</span> Optionally provide an explanation (up to 3,000 characters)</div>
+<div class="step"><span class="step-num">6</span> Click <strong>"Submit Feedback"</strong></div>
+
+<div class="note">
+  You can update your feedback later if the situation changes by clicking <strong>"Update My Feedback"</strong>.
+</div>
+
+<!-- ============ SECTION 6 ============ -->
+<h2 id="s6">6. Guest Reporting (Without an Account)</h2>
+
+<p>CVA allows anyone to submit a report without creating an account:</p>
+
+<div class="step"><span class="step-num">1</span> From the landing page, click <strong>"Report Without Account"</strong> or <strong>"Quick Report"</strong></div>
+<div class="step"><span class="step-num">2</span> Fill in the same form fields as a registered report (category, community, description, landmark)</div>
+<div class="step"><span class="step-num">3</span> Optionally provide your name and phone number</div>
+<div class="step"><span class="step-num">4</span> Click <strong>"Submit Report"</strong></div>
+<div class="step"><span class="step-num">5</span> Save your reference number — you will need it to track the report</div>
+
+<div class="warning">
+  <strong>Limitations of guest reporting:</strong> You cannot add photos, GPS location, respond to clarification requests, or provide resolution feedback without an account. Consider creating an account to access the full set of features.
+</div>
+
+<!-- ============ SECTION 7 ============ -->
+<h2 id="s7">7. For Moderators — Review &amp; Moderation</h2>
+
+<h3>7.1 The Review Queue</h3>
+<p>Moderators see all submitted reports that require review:</p>
+<div class="step"><span class="step-num">1</span> Sign in and click <strong>"Review Queue"</strong> in the sidebar under <strong>Review</strong></div>
+<div class="step"><span class="step-num">2</span> Reports are listed with reference number, category, community, submission date, and current status</div>
+<div class="step"><span class="step-num">3</span> Click on a report to open it for review</div>
+
+<h3>7.2 Reviewing a Report</h3>
+<p>When reviewing a report, moderators can:</p>
+<ul>
+  <li><strong>View all details</strong> — description, landmark, location (if GPS/map pin was added), photos</li>
+  <li><strong>Request clarification</strong> — Ask the resident for more information</li>
+  <li><strong>Verify</strong> — Mark the report as accurate and actionable</li>
+  <li><strong>Reject</strong> — Mark the report as not actionable (with a reason)</li>
+  <li><strong>Link to incident</strong> — Associate the report with an existing incident or create a new one</li>
+</ul>
+
+<h3>7.3 Managing Incidents</h3>
+<div class="step"><span class="step-num">1</span> Click <strong>"Incidents"</strong> in the sidebar under <strong>Review</strong></div>
+<div class="step"><span class="step-num">2</span> View all incidents with their linked reports, status, and response progress</div>
+<div class="step"><span class="step-num">3</span> Click an incident to see its full detail — linked reports, location on map, institutional responses</div>
+<div class="step"><span class="step-num">4</span> To unlink a report from an incident, click <strong>"Unlink"</strong> beside the report and provide a reason</div>
+
+<h3>7.4 Assisted Reporting</h3>
+<p>Moderators can submit reports on behalf of residents who cannot use the platform directly:</p>
+<div class="step"><span class="step-num">1</span> Click <strong>"Assisted Report"</strong> in the sidebar under <strong>Review</strong></div>
+<div class="step"><span class="step-num">2</span> Fill in the report details as described by the resident</div>
+<div class="step"><span class="step-num">3</span> The report is tagged as "assisted" and linked to the moderator</div>
+
+<h3>7.5 Feedback Review</h3>
+<p>Moderators can review resolution feedback submitted by residents:</p>
+<div class="step"><span class="step-num">1</span> Click <strong>"Feedback Review"</strong> in the sidebar under <strong>Review</strong></div>
+<div class="step"><span class="step-num">2</span> View all feedback entries with their outcome (resolved, unresolved, partly improved, recurring)</div>
+<div class="step"><span class="step-num">3</span> This helps identify issues that the institution reported as resolved but residents say are not</div>
+
+<!-- ============ SECTION 8 ============ -->
+<h2 id="s8">8. For Institutional Staff — Incident Response</h2>
+
+<p>Institutional staff (Blantyre Water Board, City Council) respond to verified incidents that have been created by moderators.</p>
+
+<h3>8.1 Viewing Assigned Incidents</h3>
+<div class="step"><span class="step-num">1</span> Sign in and click <strong>"Incident Response"</strong> in the sidebar under <strong>Response</strong></div>
+<div class="step"><span class="step-num">2</span> View all incidents assigned to your institution</div>
+<div class="step"><span class="step-num">3</span> Each incident shows: reference, title, category, community, number of linked reports, current response status</div>
+
+<h3>8.2 Response Workflow</h3>
+<p>Institutional response follows a structured progression:</p>
+
+<table>
+  <tr><th>Response Status</th><th>Meaning</th></tr>
+  <tr><td>Open</td><td>Incident created, awaiting acknowledgement</td></tr>
+  <tr><td>Acknowledged</td><td>Institution has seen the incident</td></tr>
+  <tr><td>Assigned</td><td>A team or person has been assigned to investigate</td></tr>
+  <tr><td>Under Investigation</td><td>Active investigation is in progress</td></tr>
+  <tr><td>Planning</td><td>Investigation complete, planning the fix</td></tr>
+  <tr><td>In Progress</td><td>Repair or remediation work is underway</td></tr>
+  <tr><td>Resolved</td><td>Issue has been addressed</td></tr>
+  <tr><td>Closed</td><td>Resident feedback confirms resolution</td></tr>
+</table>
+
+<h3>8.3 Providing Updates</h3>
+<div class="step"><span class="step-num">1</span> Open the incident detail page</div>
+<div class="step"><span class="step-num">2</span> Click <strong>"Add Progress Update"</strong></div>
+<div class="step"><span class="step-num">3</span> Write a summary of what has been done and what actions were taken</div>
+<div class="step"><span class="step-num">4</span> Update the response status to reflect progress</div>
+<div class="step"><span class="step-num">5</span> Click <strong>"Submit Update"</strong></div>
+
+<h3>8.4 Resolving an Incident</h3>
+<div class="step"><span class="step-num">1</span> When the issue is fully addressed, set the response status to <strong>"Resolved"</strong></div>
+<div class="step"><span class="step-num">2</span> Provide a resolution summary describing what was done</div>
+<div class="step"><span class="step-num">3</span> Affected residents will be notified and can provide feedback</div>
+
+<!-- ============ SECTION 9 ============ -->
+<h2 id="s9">9. For Administrators</h2>
+
+<h3>9.1 User Management</h3>
+<div class="step"><span class="step-num">1</span> Click <strong>"User Management"</strong> in the sidebar under <strong>Administration</strong></div>
+<div class="step"><span class="step-num">2</span> View all registered users with their role, community, and registration date</div>
+<div class="step"><span class="step-num">3</span> Change user roles (e.g., promote a resident to moderator)</div>
+<div class="step"><span class="step-num">4</span> Search and filter users by name, email, or role</div>
+
+<h3>9.2 Analytics &amp; Reports</h3>
+<div class="step"><span class="step-num">1</span> Click <strong>"Analytics &amp; Reports"</strong> in the sidebar under <strong>Administration</strong></div>
+<div class="step"><span class="step-num">2</span> View platform statistics:
+  <ul>
+    <li>Total reports, reports by status, reports by category</li>
+    <li>Reports by community, response times</li>
+    <li>Notification delivery statistics (queued, delivered, failed)</li>
+    <li>User activity and growth metrics</li>
+  </ul>
+</div>
+
+<h3>9.3 Data Retention</h3>
+<p>The system automatically purges old data according to configurable retention periods:</p>
+<table>
+  <tr><th>Data Type</th><th>Default Retention</th></tr>
+  <tr><td>Audit logs</td><td>365 days</td></tr>
+  <tr><td>Notifications</td><td>180 days</td></tr>
+  <tr><td>Notification deliveries</td><td>90 days</td></tr>
+  <tr><td>Read notifications</td><td>90 days</td></tr>
+  <tr><td>Failed jobs</td><td>30 days</td></tr>
+</table>
+
+<!-- ============ SECTION 10 ============ -->
+<h2 id="s10">10. Issues Map</h2>
+
+<p>The Issues Map provides a geographic view of all reported issues that have GPS or map-pin locations.</p>
+
+<div class="step"><span class="step-num">1</span> Click <strong>"Issues Map"</strong> in the sidebar</div>
+<div class="step"><span class="step-num">2</span> An interactive map of Blantyre appears with coloured pins for each issue</div>
+<div class="step"><span class="step-num">3</span> Pin colours indicate the response status:
+  <ul>
+    <li><strong>Blue</strong> — Open / Acknowledged</li>
+    <li><strong>Purple</strong> — Assigned</li>
+    <li><strong>Amber</strong> — Under Investigation / Planning</li>
+    <li><strong>Green</strong> — In Progress / Resolved</li>
+    <li><strong>Grey</strong> — Closed</li>
+  </ul>
+</div>
+<div class="step"><span class="step-num">4</span> Click a pin to see: reference number, title, category, community, status, and a link to view full details</div>
+<div class="step"><span class="step-num">5</span> Use the filter buttons above the map to show only specific statuses</div>
+
+<div class="note">
+  The map shows both incidents (linked report clusters) and standalone reports that have locations attached. Reports without GPS or map-pin locations do not appear on the map.
+</div>
+
+<!-- ============ SECTION 11 ============ -->
+<h2 id="s11">11. Notifications</h2>
+
+<p>CVA sends notifications to keep you informed about your reports and assigned work.</p>
+
+<h3>11.1 Notification Types</h3>
+<ul>
+  <li><strong>Report status changes</strong> — When your report moves to a new stage</li>
+  <li><strong>Clarification requests</strong> — When a moderator needs more information</li>
+  <li><strong>Incident updates</strong> — When an institution provides a progress update</li>
+  <li><strong>Resolution notifications</strong> — When an issue is marked as resolved</li>
+  <li><strong>Feedback requests</strong> — When you can provide resolution feedback</li>
+</ul>
+
+<h3>11.2 Notification Channels</h3>
+<table>
+  <tr><th>Channel</th><th>How It Works</th></tr>
+  <tr><td>In-App</td><td>Always active. Notifications appear in the bell icon in the top bar. Unread count is shown as a badge.</td></tr>
+  <tr><td>SMS</td><td>Text messages sent to your phone number (when enabled on the platform)</td></tr>
+  <tr><td>WhatsApp</td><td>WhatsApp messages sent to your phone number (when enabled on the platform)</td></tr>
+</table>
+
+<h3>11.3 Managing Notifications</h3>
+<div class="step"><span class="step-num">1</span> Click the bell icon in the top bar to view recent notifications</div>
+<div class="step"><span class="step-num">2</span> Click <strong>"Notifications"</strong> in the sidebar for the full list</div>
+<div class="step"><span class="step-num">3</span> Click a notification to view the related report or incident</div>
+
+<!-- ============ SECTION 12 ============ -->
+<h2 id="s12">12. Account Settings</h2>
+
+<p>Access your account settings by clicking <strong>"My Account"</strong> in the sidebar.</p>
+
+<h3>12.1 Profile Information</h3>
+<p>View your email, role, and community (read-only). Update your full name and phone number.</p>
+
+<h3>12.2 Change Password</h3>
+<div class="step"><span class="step-num">1</span> Enter your current password</div>
+<div class="step"><span class="step-num">2</span> Enter a new password (minimum 8 characters)</div>
+<div class="step"><span class="step-num">3</span> Confirm the new password</div>
+<div class="step"><span class="step-num">4</span> Click <strong>"Change Password"</strong></div>
+
+<h3>12.3 Two-Factor Authentication (MFA)</h3>
+<p>Add an extra layer of security to your account:</p>
+<div class="step"><span class="step-num">1</span> In the <strong>Two-Factor Authentication</strong> section, enter your current password</div>
+<div class="step"><span class="step-num">2</span> Click <strong>"Enable Two-Factor"</strong></div>
+<div class="step"><span class="step-num">3</span> From now on, every time you sign in, a 6-digit code will be emailed to you</div>
+<div class="step"><span class="step-num">4</span> Enter the code within 10 minutes to complete sign-in</div>
+
+<div class="note">
+  You get 5 attempts to enter the correct code. After 5 failed attempts, you must start the login process again.
+</div>
+
+<h3>12.4 Notification Preferences</h3>
+<p>Choose how you receive notifications:</p>
+<ul>
+  <li><strong>In-App Notifications</strong> — Always available (cannot be disabled)</li>
+  <li><strong>SMS</strong> — Toggle on/off when SMS is available on the platform</li>
+  <li><strong>WhatsApp</strong> — Toggle on/off when WhatsApp is available on the platform</li>
+</ul>
+
+<h3>12.5 Data &amp; Privacy</h3>
+<p>Your data is stored securely and used only for managing water-service reports. Personal details (email, phone) are visible only to authorised CVA staff. Contact the platform administrator for data-related questions.</p>
+
+<!-- ============ SECTION 13 ============ -->
+<h2 id="s13">13. Language Switching (English / Chichewa)</h2>
+
+<p>CVA supports two languages: <strong>English</strong> and <strong>Chichewa</strong> (Chinyanja).</p>
+
+<div class="step"><span class="step-num">1</span> Find the language switcher — it appears in the navigation bar (public pages) and in the sidebar footer (dashboard)</div>
+<div class="step"><span class="step-num">2</span> Click <strong>"EN"</strong> for English or <strong>"NY"</strong> for Chichewa</div>
+<div class="step"><span class="step-num">3</span> The entire interface switches instantly. Your preference is saved and remembered across visits</div>
+
+<div class="note">
+  All page text, navigation labels, form labels, and help content are translated. Report content (descriptions, clarification messages) is shown in the language it was written in.
+</div>
+
+<!-- ============ SECTION 14 ============ -->
+<h2 id="s14">14. Security &amp; Privacy</h2>
+
+<h3>14.1 Data Protection</h3>
+<ul>
+  <li>All communication between your device and CVA is encrypted (HTTPS)</li>
+  <li>Passwords are hashed and never stored in plain text</li>
+  <li>Authentication uses secure API tokens (Laravel Sanctum)</li>
+  <li>All sensitive administrative actions are recorded in audit logs</li>
+</ul>
+
+<h3>14.2 Who Can See Your Data</h3>
+<table>
+  <tr><th>Data</th><th>Visible To</th></tr>
+  <tr><td>Report description, landmark, photos</td><td>You, moderators, institutional staff, admins</td></tr>
+  <tr><td>Your name</td><td>You, moderators, institutional staff, admins</td></tr>
+  <tr><td>Your email and phone</td><td>You, moderators, institutional staff, admins</td></tr>
+  <tr><td>Your identity linked to a report</td><td>Never displayed publicly</td></tr>
+  <tr><td>Report status and reference number</td><td>Anyone with the reference number (via Track page)</td></tr>
+</table>
+
+<h3>14.3 Two-Factor Authentication</h3>
+<p>When enabled, MFA sends a 6-digit verification code to your email each time you sign in. The code expires after 10 minutes and you have 5 attempts before lockout.</p>
+
+<!-- ============ SECTION 15 ============ -->
+<h2 id="s15">15. Troubleshooting &amp; FAQ</h2>
+
+<h3>Q: I forgot my password. What do I do?</h3>
+<p>A: Contact your community moderator or the CVA platform administrator to reset your password.</p>
+
+<h3>Q: My photo won't upload. What's wrong?</h3>
+<p>A: Check that the photo is in JPEG, PNG, or WebP format and is under 5 MB. You can upload a maximum of 5 photos per report. If the problem persists, check your internet connection.</p>
+
+<h3>Q: I can't see my report on the map.</h3>
+<p>A: Reports only appear on the map if you added a GPS location or placed a map pin. Open your report and add a location in the Location section.</p>
+
+<h3>Q: My GPS location is inaccurate.</h3>
+<p>A: GPS accuracy depends on your device and environment. If the GPS location is wrong, remove it and use the map pin option instead to place the marker at the correct location.</p>
+
+<h3>Q: I submitted a report as a guest. Can I add photos later?</h3>
+<p>A: Guest reports do not support photos or location. Create an account and submit a new report with photos, or contact a community moderator who can submit an assisted report on your behalf.</p>
+
+<h3>Q: What happens if I mark a resolved issue as "Unresolved"?</h3>
+<p>A: Your feedback is recorded and visible to moderators and institutional staff. This creates accountability — if many residents report an issue as unresolved, it signals that follow-up action is needed.</p>
+
+<h3>Q: How do I change the language?</h3>
+<p>A: Use the language switcher in the navigation bar (EN / NY). Your preference is saved automatically.</p>
+
+<!-- ============ SECTION 16 ============ -->
+<h2 id="s16">16. Emergency Contacts</h2>
+
+<div class="warning">
+  <strong>CVA is not an emergency service.</strong> For immediate dangers to life or health, use the contacts below.
+</div>
+
+<table>
+  <tr><th>Service</th><th>Phone Number</th><th>When to Call</th></tr>
+  <tr><td>National Emergency</td><td><strong>997</strong></td><td>Life-threatening emergencies</td></tr>
+  <tr><td>Blantyre Water Board</td><td><strong>+265 1 872 000</strong></td><td>Water supply emergencies (burst mains, contamination)</td></tr>
+  <tr><td>Blantyre City Council</td><td><strong>+265 1 871 644</strong></td><td>Municipal services</td></tr>
+</table>
+
+<!-- ============ SECTION 17 ============ -->
+<h2 id="s17">17. Glossary</h2>
+
+<table>
+  <tr><th>Term</th><th>Definition</th></tr>
+  <tr><td>Report</td><td>A water-service issue submitted by a resident through CVA</td></tr>
+  <tr><td>Incident</td><td>A verified, actionable issue created by moderators. One incident can have multiple linked reports</td></tr>
+  <tr><td>Reference Number</td><td>A unique identifier assigned to each report (e.g., CVA-20261205-A1B2C3)</td></tr>
+  <tr><td>Moderator</td><td>A trained community volunteer who reviews and verifies submitted reports</td></tr>
+  <tr><td>Institutional Staff</td><td>Personnel from Blantyre Water Board or City Council who respond to incidents</td></tr>
+  <tr><td>Clarification</td><td>A request from a moderator to the reporting resident for additional information</td></tr>
+  <tr><td>Resolution</td><td>An institutional response indicating the issue has been addressed</td></tr>
+  <tr><td>Resolution Feedback</td><td>A resident's confirmation of whether the issue was truly resolved</td></tr>
+  <tr><td>MFA / Two-Factor</td><td>Multi-Factor Authentication — an extra security step using a one-time email code</td></tr>
+  <tr><td>PWA</td><td>Progressive Web App — allows the website to work like a native mobile app</td></tr>
+  <tr><td>GPS</td><td>Global Positioning System — automatic location capture from your device</td></tr>
+  <tr><td>Map Pin</td><td>Manual location selection by tapping on an interactive map</td></tr>
+  <tr><td>Assisted Report</td><td>A report submitted by a moderator on behalf of a resident</td></tr>
+  <tr><td>Audit Log</td><td>A record of all sensitive actions performed on the platform</td></tr>
+</table>
+
+<div class="footer">
+  <p><strong>Community Voice to Action</strong> &mdash; User Manual v1.0 &mdash; December 2026</p>
+  <p>Pilot Project: Manase &amp; Nancholi, Blantyre, Malawi</p>
+  <p>For support, contact your community moderator or the CVA platform administrator at Blantyre City Council.</p>
+</div>
+
+</body>
+</html>

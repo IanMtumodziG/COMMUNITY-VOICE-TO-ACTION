@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads (user content, not code)
+uploads/
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Laravel (server has its own .gitignore too)
+server/vendor/
+server/.env
+server/storage/*.key
+server/database/database.sqlite
