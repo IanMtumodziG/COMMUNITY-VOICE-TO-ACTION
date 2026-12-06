@@ -92,7 +92,7 @@ export default function AssistedReport() {
         <span className="mod-breadcrumb-ref">Assisted Report</span>
       </div>
 
-      <div className="mod-card" style={{ maxWidth: 650 }}>
+      <div className="mod-card">
         <h2>Submit Report on Behalf of Resident</h2>
         <p style={{ color: "var(--muted)", fontSize: "13px", marginBottom: "1rem" }}>
           Use this form when a community member reports an issue in person, by phone, or at a community meeting but cannot submit it themselves.

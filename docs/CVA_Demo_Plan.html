@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVA — Demo Plan &amp; Functional Testing Guide</title>
+<style>
+  @page { size: A4; margin: 1.8cm 2cm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 11pt; line-height: 1.65; color: #1e293b; background: #fff; padding: 2rem; max-width: 900px; margin: 0 auto; }
+
+  /* Cover */
+  .cover { text-align: center; padding: 3rem 1rem 2rem; page-break-after: always; border-bottom: 3px solid #2563eb; margin-bottom: 2rem; }
+  .cover h1 { font-size: 28pt; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .cover .subtitle { font-size: 14pt; color: #2563eb; font-weight: 600; margin-bottom: 1.5rem; }
+  .cover .meta { font-size: 10pt; color: #64748b; line-height: 1.8; }
+  .cover .meta strong { color: #334155; }
+
+  /* Headings */
+  h2 { font-size: 16pt; font-weight: 700; color: #0f172a; margin: 2rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0; }
+  h3 { font-size: 13pt; font-weight: 700; color: #1e40af; margin: 1.5rem 0 0.5rem; }
+  h4 { font-size: 11pt; font-weight: 700; color: #334155; margin: 1rem 0 0.4rem; }
+
+  p { margin-bottom: 0.65rem; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.25rem; font-size: 10pt; }
+  th { background: #f1f5f9; color: #334155; font-weight: 700; text-align: left; padding: 0.5rem 0.65rem; border: 1px solid #e2e8f0; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.03em; }
+  td { padding: 0.5rem 0.65rem; border: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) { background: #f8fafc; }
+
+  /* Role badges */
+  .role { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .role-resident { background: #dbeafe; color: #1e40af; }
+  .role-moderator { background: #fef3c7; color: #92400e; }
+  .role-institutional { background: #ede9fe; color: #5b21b6; }
+  .role-admin { background: #fce7f3; color: #9d174d; }
+  .role-guest { background: #e2e8f0; color: #475569; }
+
+  /* Status */
+  .status { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 9pt; font-weight: 600; }
+  .pass { background: #dcfce7; color: #166534; }
+  .fail { background: #fee2e2; color: #991b1b; }
+  .skip { background: #fef3c7; color: #92400e; }
+
+  /* Checklists */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 0.4rem 0 0.4rem 1.75rem; position: relative; border-bottom: 1px solid #f1f5f9; }
+  .checklist li::before { content: "☐"; position: absolute; left: 0.25rem; font-size: 13pt; color: #94a3b8; }
+  .checklist li.section-header { font-weight: 700; color: #1e40af; padding-left: 0; border-bottom: none; margin-top: 0.75rem; }
+  .checklist li.section-header::before { content: ""; }
+
+  /* Steps */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li { padding: 0.5rem 0 0.5rem 2.25rem; position: relative; border-left: 2px solid #e2e8f0; margin-left: 0.75rem; }
+  .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: -0.85rem; top: 0.35rem; width: 1.5rem; height: 1.5rem; background: #2563eb; color: #fff; border-radius: 50%; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .steps li:last-child { border-left-color: transparent; }
+
+  /* Expected result */
+  .expected { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0.4rem 0 0.75rem; font-size: 10pt; }
+  .expected::before { content: "✓ Expected: "; font-weight: 700; color: #166534; }
+
+  /* Warning */
+  .warning { background: #fefce8; border: 1px solid #fde68a; border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; font-size: 10pt; }
+  .warning::before { content: "⚠ "; font-weight: 700; }
+
+  /* Info box */
+  .info { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; font-size: 10pt; }
+  .info::before { content: "ℹ "; font-weight: 700; color: #1e40af; }
+
+  /* Code */
+  code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 9.5pt; font-family: 'Consolas', monospace; color: #0f172a; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-size: 9.5pt; overflow-x: auto; margin: 0.5rem 0 1rem; font-family: 'Consolas', monospace; line-height: 1.5; }
+
+  /* Timeline */
+  .timeline { border-left: 3px solid #2563eb; margin-left: 0.5rem; padding-left: 1.25rem; }
+  .timeline-item { margin-bottom: 1rem; position: relative; }
+  .timeline-item::before { content: ""; width: 10px; height: 10px; background: #2563eb; border-radius: 50%; position: absolute; left: -1.6rem; top: 0.35rem; }
+  .timeline-time { font-size: 9.5pt; font-weight: 700; color: #2563eb; text-transform: uppercase; }
+  .timeline-title { font-weight: 700; color: #0f172a; margin: 0.1rem 0; }
+
+  /* Print */
+  @media print {
+    body { padding: 0; font-size: 10pt; }
+    h2 { page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+    .no-break { page-break-inside: avoid; }
+    pre { font-size: 8.5pt; }
+  }
+
+  /* Scenario cards */
+  .scenario { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin: 0.75rem 0; background: #fff; }
+  .scenario-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .scenario-id { font-weight: 700; color: #2563eb; font-size: 10pt; }
+  .scenario-title { font-weight: 700; color: #0f172a; font-size: 11pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <h1>Community Voice to Action</h1>
+  <div class="subtitle">Demo Plan &amp; Functional Testing Guide</div>
+  <div class="meta">
+    <strong>Project:</strong> CVA — Water-Service Reporting Platform<br>
+    <strong>Pilot Communities:</strong> Manase &amp; Nancholi, Blantyre, Malawi<br>
+    <strong>Version:</strong> 1.0 — Pilot Release<br>
+    <strong>Prepared:</strong> December 2026<br>
+    <strong>Prepared By:</strong> CVA Development Team<br>
+    <strong>Document Type:</strong> Demo Script &amp; QA Test Plan
+  </div>
+</div>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<h2>1. Demo Overview</h2>
+
+<p>This document provides a complete plan for demonstrating and testing all functionality of the Community Voice to Action (CVA) platform. It covers who participates, what role each person plays, what to test, and what the expected outcomes are.</p>
+
+<h3>1.1 Demo Objectives</h3>
+<ul>
+  <li>Prove the full report-to-resolution lifecycle works end-to-end</li>
+  <li>Demonstrate multi-language (English/Chichewa) support</li>
+  <li>Validate all four user roles and their permissions</li>
+  <li>Show the map visualization with real location data</li>
+  <li>Test image upload, retrieval, and viewing</li>
+  <li>Confirm notification delivery and MFA security</li>
+  <li>Verify responsiveness across devices (desktop, tablet, phone)</li>
+</ul>
+
+<h3>1.2 Prerequisites</h3>
+<div class="info">Before the demo, ensure all services are running and test accounts are created.</div>
+
+<pre>
+# Terminal 1 — Start Laravel Backend
+cd server
+php artisan serve
+
+# Terminal 2 — Start Vite Frontend
+cd client
+npm run dev
+
+# Terminal 3 — Start Queue Worker (for notifications)
+cd server
+php artisan queue:work --queue=notifications,default
+
+# Ensure database is migrated
+cd server
+php artisan migrate
+</pre>
+
+<!-- ============ 2. DEMO TEAM ============ -->
+<h2>2. Demo Team — Roles &amp; Responsibilities</h2>
+
+<p>The demo requires <strong>5 participants</strong> (minimum 3 — one person can cover multiple roles). Each person logs in with a different account to demonstrate the full workflow.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Participant</th>
+      <th>System Role</th>
+      <th>Responsibility</th>
+      <th>What They Demo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Person A</strong><br><em>Community Member</em></td>
+      <td><span class="role role-resident">Resident</span></td>
+      <td>Submits water-service reports, tracks status, uploads photos, responds to clarification requests, gives resolution feedback</td>
+      <td>Report submission, photo upload, location capture, report tracking, language switching, clarification response, feedback</td>
+    </tr>
+    <tr>
+      <td><strong>Person B</strong><br><em>Community Leader / Volunteer</em></td>
+      <td><span class="role role-moderator">Moderator</span></td>
+      <td>Reviews reports, verifies content, links to incidents, requests clarification, submits assisted reports on behalf of residents</td>
+      <td>Report queue, review workflow, incident creation, assisted reporting, duplicate detection</td>
+    </tr>
+    <tr>
+      <td><strong>Person C</strong><br><em>Water Board / Council Officer</em></td>
+      <td><span class="role role-institutional">Institutional Staff</span></td>
+      <td>Responds to incidents, updates resolution status, adds institutional notes</td>
+      <td>Incident workspace, status updates, response workflow, resolution tracking</td>
+    </tr>
+    <tr>
+      <td><strong>Person D</strong><br><em>System Administrator</em></td>
+      <td><span class="role role-admin">Admin</span></td>
+      <td>Manages users, views analytics, monitors platform health, reviews audit trails</td>
+      <td>User management, analytics dashboard, audit review, system oversight</td>
+    </tr>
+    <tr>
+      <td><strong>Person E</strong><br><em>Walk-in Visitor</em></td>
+      <td><span class="role role-guest">Guest</span></td>
+      <td>Submits a report without creating an account, views landing page</td>
+      <td>Guest report form, landing page, public information</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.1 Test Accounts to Create</h3>
+<p>Register these accounts before the demo via the Register page or database seeding:</p>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Email</th><th>Role</th><th>Community</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Chimwemwe Banda</td><td>resident@cva-demo.test</td><td><span class="role role-resident">Resident</span></td><td>Manase</td></tr>
+    <tr><td>Grace Phiri</td><td>moderator@cva-demo.test</td><td><span class="role role-moderator">Moderator</span></td><td>Manase</td></tr>
+    <tr><td>James Mwale</td><td>institutional@cva-demo.test</td><td><span class="role role-institutional">Institutional Staff</span></td><td>—</td></tr>
+    <tr><td>Admin User</td><td>admin@cva-demo.test</td><td><span class="role role-admin">Admin</span></td><td>—</td></tr>
+  </tbody>
+</table>
+
+<div class="warning">After registration, update each user's role directly in the database if the registration form defaults to "resident":<br>
+<code>UPDATE users SET role = 'moderator' WHERE email = 'moderator@cva-demo.test';</code></div>
+
+<!-- ============ 3. DEMO TIMELINE ============ -->
+<h2>3. Demo Timeline — 60-Minute Script</h2>
+
+<p>This timeline walks through the full lifecycle in a logical order. Each segment builds on the previous one.</p>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="timeline-time">0:00 — 0:05 (5 min)</div>
+    <div class="timeline-title">Introduction &amp; Landing Page</div>
+    <p><span class="role role-guest">Guest / Person E</span> — Open the app without logging in. Walk through the landing page: hero section, how it works, report categories, stats bar, benefits, about section, and footer. Switch language from English to Chichewa and back.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:05 — 0:08 (3 min)</div>
+    <div class="timeline-title">Guest Report Submission</div>
+    <p><span class="role role-guest">Guest / Person E</span> — Click "Report an Issue" on the landing page. Fill in the guest report form (no account needed): select category "Broken Pipe / Leak", select community "Manase", describe the issue, add a landmark. Submit and note the reference number.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:08 — 0:12 (4 min)</div>
+    <div class="timeline-title">Registration &amp; Login</div>
+    <p><span class="role role-resident">Person A</span> — Register a new resident account. Show the registration form with community selection. Log in and see the resident dashboard with community stats and quick-action cards.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:12 — 0:20 (8 min)</div>
+    <div class="timeline-title">Resident Submits a Report with Photos &amp; Location</div>
+    <p><span class="role role-resident">Person A</span> — Click "New Report". Fill in the form: category "No Water Supply", community "Manase", detailed description, landmark. After submission, go to the report detail page. Upload 2 photos (click to view full-size in lightbox). Capture GPS location. Show "My Reports" list with the new report.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:20 — 0:30 (10 min)</div>
+    <div class="timeline-title">Moderator Reviews &amp; Creates Incident</div>
+    <p><span class="role role-moderator">Person B</span> — Log in as moderator. Open the moderation dashboard showing report stats. Click into the report queue. Open Person A's report for review — view photos (click to enlarge), read description, check location on map. Mark as "Reviewed". View related/duplicate suggestions. Create a new incident from the report (linking it). Also demonstrate the Assisted Report form — submit a report on behalf of a walk-in resident.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:30 — 0:38 (8 min)</div>
+    <div class="timeline-title">Institutional Response</div>
+    <p><span class="role role-institutional">Person C</span> — Log in as institutional staff. Open the institutional dashboard. View assigned incidents. Open the incident created by the moderator. Update status from "Open" → "Acknowledged" → "Under Investigation" → "In Progress". Add response notes explaining what action is being taken.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:38 — 0:43 (5 min)</div>
+    <div class="timeline-title">Resident Tracks Progress &amp; Gives Feedback</div>
+    <p><span class="role role-resident">Person A</span> — Log back in. View "My Reports" — see updated status. Check notification centre for status updates. When the issue is marked "Resolved", submit resolution feedback (rating and comment).</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:43 — 0:48 (5 min)</div>
+    <div class="timeline-title">Map View</div>
+    <p><span class="role role-moderator">Person B</span> or <span class="role role-admin">Person D</span> — Open the Community Issues Map. Show all reported issues plotted on the map with coloured markers by status. Click a marker to see the popup with details. Filter by status. Show both incidents and standalone reports with locations.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:48 — 0:53 (5 min)</div>
+    <div class="timeline-title">Admin Dashboard &amp; Analytics</div>
+    <p><span class="role role-admin">Person D</span> — Log in as admin. Show the admin dashboard. Open User Management — view all users, filter by role. Open Analytics Dashboard — view report volume, resolution times, category breakdown. Open Audit Review — show the audit trail of all actions.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:53 — 0:57 (4 min)</div>
+    <div class="timeline-title">Account Settings &amp; Security</div>
+    <p><span class="role role-resident">Person A</span> — Go to My Account. Show profile information section. Change password. Enable MFA (email-based). Toggle notification preferences. Show privacy section. Switch language to Chichewa — entire interface updates.</p>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-time">0:57 — 1:00 (3 min)</div>
+    <div class="timeline-title">Help &amp; Support + Wrap-Up</div>
+    <p>Open Help &amp; Support page. Show FAQ section. Show emergency contacts. Summarise the full lifecycle demonstrated. Take questions.</p>
+  </div>
+</div>
+
+<!-- ============ 4. FUNCTIONAL TESTING ============ -->
+<h2>4. Functional Testing — Complete Test Scripts</h2>
+
+<p>Each test scenario below includes step-by-step actions, the expected result, and a pass/fail checkbox. Test each one during or after the demo.</p>
+
+<!-- 4.1 Landing Page -->
+<h3>4.1 Landing Page &amp; Public Access</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-01</span>
+    <span class="scenario-title">Landing Page Loads Correctly</span>
+  </div>
+  <ol class="steps">
+    <li>Open the app URL without logging in</li>
+    <li>Scroll through the entire landing page</li>
+    <li>Verify all sections appear: Hero, Stats Bar, How It Works, Report Categories, Track Report, Accountability, Benefits, About, Call-to-Action, Footer</li>
+  </ol>
+  <div class="expected">All sections render with text, icons, and styling. No broken images or layout issues. Page is responsive on mobile.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-02</span>
+    <span class="scenario-title">Language Switching (Landing Page)</span>
+  </div>
+  <ol class="steps">
+    <li>On the landing page, find the language toggle (EN/NY)</li>
+    <li>Switch to Chichewa (NY)</li>
+    <li>Verify all text changes to Chichewa</li>
+    <li>Switch back to English (EN)</li>
+    <li>Refresh the page — language preference should persist</li>
+  </ol>
+  <div class="expected">All text updates immediately in both directions. Language is saved in localStorage and persists across refreshes.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-03</span>
+    <span class="scenario-title">Navigation Links Work</span>
+  </div>
+  <ol class="steps">
+    <li>Click "Report an Issue" button on the hero section</li>
+    <li>Verify it goes to guest report or login page</li>
+    <li>Click "Track Your Report" in the inline section</li>
+    <li>Click the footer links (Help, Privacy, Terms)</li>
+  </ol>
+  <div class="expected">All links navigate to the correct pages without errors.</div>
+</div>
+
+<!-- 4.2 Authentication -->
+<h3>4.2 Authentication &amp; Security</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-04</span>
+    <span class="scenario-title">User Registration</span>
+  </div>
+  <ol class="steps">
+    <li>Click "Register" or navigate to /register</li>
+    <li>Fill in name, email, password (min 8 chars), confirm password</li>
+    <li>Select a community</li>
+    <li>Submit the form</li>
+  </ol>
+  <div class="expected">Account is created. User is redirected to the dashboard. User appears in the database with role "resident".</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-05</span>
+    <span class="scenario-title">Login &amp; Logout</span>
+  </div>
+  <ol class="steps">
+    <li>Log out if currently logged in</li>
+    <li>Navigate to /login</li>
+    <li>Enter valid credentials and submit</li>
+    <li>Verify dashboard loads with correct role</li>
+    <li>Click "Sign Out" in the sidebar</li>
+    <li>Verify redirect to login page</li>
+    <li>Try accessing /dashboard directly — should redirect to login</li>
+  </ol>
+  <div class="expected">Login succeeds with valid credentials. Logout clears the session. Protected routes redirect unauthenticated users to login.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-06</span>
+    <span class="scenario-title">Invalid Login Attempt</span>
+  </div>
+  <ol class="steps">
+    <li>Navigate to /login</li>
+    <li>Enter a valid email with wrong password</li>
+    <li>Submit the form</li>
+  </ol>
+  <div class="expected">Error message: "Invalid credentials" or similar. No login occurs. No sensitive information leaked.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-07</span>
+    <span class="scenario-title">MFA Enable &amp; Verify</span>
+  </div>
+  <ol class="steps">
+    <li>Log in and go to My Account</li>
+    <li>Enable MFA toggle</li>
+    <li>Log out and log back in</li>
+    <li>After entering credentials, MFA code prompt should appear</li>
+    <li>Check email for 6-digit code</li>
+    <li>Enter the code within 10 minutes</li>
+  </ol>
+  <div class="expected">MFA toggle saves. On next login, 6-digit code is emailed. Valid code grants access. Expired or wrong code is rejected. After 5 failed attempts, account is locked.</div>
+  <div class="warning">MFA requires email configuration in Laravel (<code>.env</code> MAIL settings). If email isn't configured, the code will appear in the Laravel log (<code>storage/logs/laravel.log</code>).</div>
+</div>
+
+<!-- 4.3 Reporting -->
+<h3>4.3 Report Submission</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-08</span>
+    <span class="scenario-title">Resident Submits a Report</span>
+  </div>
+  <ol class="steps">
+    <li>Log in as a resident</li>
+    <li>Click "New Report" or navigate to /reports/new</li>
+    <li>Select category: "No Water Supply"</li>
+    <li>Select community: "Manase"</li>
+    <li>Enter description (at least 10 characters)</li>
+    <li>Enter landmark (at least 5 characters)</li>
+    <li>Optionally add contact info</li>
+    <li>Click "Submit Report"</li>
+  </ol>
+  <div class="expected">Success screen shows with a reference number (format: CVA-XXXXXXXX). Report detail page link is available. Report appears in "My Reports" list with status "Submitted".</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-09</span>
+    <span class="scenario-title">Guest Submits a Report (No Account)</span>
+  </div>
+  <ol class="steps">
+    <li>Log out or open an incognito window</li>
+    <li>Navigate to the guest report URL from the landing page</li>
+    <li>Fill in the guest report form (same fields as resident)</li>
+    <li>Submit the form</li>
+  </ol>
+  <div class="expected">Report is submitted successfully. Reference number is displayed. Guest is prompted to register to track the report. No login was required.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-10</span>
+    <span class="scenario-title">Form Validation</span>
+  </div>
+  <ol class="steps">
+    <li>Try submitting the report form with empty fields</li>
+    <li>Try a description shorter than 10 characters</li>
+    <li>Try a landmark shorter than 5 characters</li>
+    <li>Verify submit button is disabled until required fields are filled</li>
+  </ol>
+  <div class="expected">Form does not submit with invalid data. Required fields show validation errors. Submit button stays disabled until all requirements are met.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-11</span>
+    <span class="scenario-title">Duplicate Prevention (Idempotency)</span>
+  </div>
+  <ol class="steps">
+    <li>Submit a report</li>
+    <li>Quickly click submit again (or refresh the success page)</li>
+  </ol>
+  <div class="expected">Only one report is created. The idempotency key prevents duplicate submissions.</div>
+</div>
+
+<!-- 4.4 Photos -->
+<h3>4.4 Photo Upload &amp; Viewing</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-12</span>
+    <span class="scenario-title">Upload Photos to a Report</span>
+  </div>
+  <ol class="steps">
+    <li>Go to a report's detail page</li>
+    <li>Click "Add Photo" in the Photo Evidence section</li>
+    <li>Select a JPEG or PNG image under 5 MB</li>
+    <li>Wait for upload to complete (spinner shows during upload)</li>
+    <li>Upload a second photo</li>
+  </ol>
+  <div class="expected">Photos upload with a progress indicator. After upload, thumbnails appear in the grid showing the image, filename, and file size. Upload counter shows "2/5".</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-13</span>
+    <span class="scenario-title">View Photos Full-Size (Lightbox)</span>
+  </div>
+  <ol class="steps">
+    <li>On a report detail page with uploaded photos, click any thumbnail</li>
+    <li>Photo should open in a full-screen dark overlay (lightbox)</li>
+    <li>Click the ✕ button or click outside the image to close</li>
+  </ol>
+  <div class="expected">Photo opens at full resolution in a dark overlay. Image is sharp and fills the screen. Clicking ✕ or the dark background closes the lightbox.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-14</span>
+    <span class="scenario-title">Photo Validation</span>
+  </div>
+  <ol class="steps">
+    <li>Try uploading a file larger than 5 MB</li>
+    <li>Try uploading a non-image file (e.g., .pdf, .txt)</li>
+    <li>Try uploading when 5 photos are already attached</li>
+  </ol>
+  <div class="expected">Over-sized files show an error on the thumbnail with "File exceeds 5 MB limit". Non-image files are rejected by the file picker. Upload button disappears after 5 photos.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-15</span>
+    <span class="scenario-title">Remove a Photo</span>
+  </div>
+  <ol class="steps">
+    <li>Hover over an uploaded photo thumbnail</li>
+    <li>Click the ✕ remove button that appears</li>
+  </ol>
+  <div class="expected">Photo is removed from the report. Thumbnail disappears. Upload count decreases.</div>
+</div>
+
+<!-- 4.5 Location -->
+<h3>4.5 Location Capture</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-16</span>
+    <span class="scenario-title">Capture GPS Location</span>
+  </div>
+  <ol class="steps">
+    <li>Go to a report detail page</li>
+    <li>In the Location section, click "Use My Location"</li>
+    <li>Allow browser location permission when prompted</li>
+    <li>Wait for GPS coordinates to be captured</li>
+  </ol>
+  <div class="expected">Browser requests location permission. GPS coordinates are captured and displayed. A small map shows the pin location. Status changes to "Location captured" with coordinates.</div>
+  <div class="warning">Location capture requires HTTPS or localhost. It won't work on plain HTTP (except localhost). The dev tunnel uses HTTPS, so it should work there.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-17</span>
+    <span class="scenario-title">Pin Location on Map</span>
+  </div>
+  <ol class="steps">
+    <li>On the report detail page, click "Pick on Map"</li>
+    <li>A map opens centred on Blantyre</li>
+    <li>Click a location on the map to place a pin</li>
+    <li>Confirm the location</li>
+  </ol>
+  <div class="expected">Map loads with OpenStreetMap tiles. Clicking places a marker. Coordinates update. Location is saved to the report.</div>
+</div>
+
+<!-- 4.6 Moderation -->
+<h3>4.6 Moderation Workflow</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-18</span>
+    <span class="scenario-title">Review Report Queue</span>
+  </div>
+  <ol class="steps">
+    <li>Log in as moderator</li>
+    <li>Open the moderation dashboard</li>
+    <li>View the report stats (pending, in review, reviewed, linked counts)</li>
+    <li>Click on a pending report to review it</li>
+  </ol>
+  <div class="expected">Dashboard shows accurate counts. Report queue lists all submitted reports with reference, category, community, date, and status. Clicking a report opens the review page.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-19</span>
+    <span class="scenario-title">Review a Report — Full Workflow</span>
+  </div>
+  <ol class="steps">
+    <li>Open a pending report from the queue</li>
+    <li>Read the description and check photos (click to enlarge)</li>
+    <li>View the location on the embedded map</li>
+    <li>Check the "Related Reports" sidebar for potential duplicates</li>
+    <li>Change status to "Reviewed" with a decision note</li>
+  </ol>
+  <div class="expected">Report detail shows all fields: reference, category, community, description, landmark, photos, location map. Photos open in lightbox when clicked. Related reports show similarity scores. Status updates to "Reviewed".</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-20</span>
+    <span class="scenario-title">Create Incident from Report</span>
+  </div>
+  <ol class="steps">
+    <li>On a reviewed report, click "Create Incident" or "Link to Incident"</li>
+    <li>Fill in the incident title</li>
+    <li>Select related reports to link</li>
+    <li>Submit the incident</li>
+  </ol>
+  <div class="expected">Incident is created with a unique reference. The report's status changes to "Linked". The incident appears on the Incidents page. The map shows the incident location.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-21</span>
+    <span class="scenario-title">Request Clarification</span>
+  </div>
+  <ol class="steps">
+    <li>On a report under review, select "Request Clarification"</li>
+    <li>Type a question for the resident (e.g., "How long has the pipe been leaking?")</li>
+    <li>Submit the clarification request</li>
+    <li>Log in as the resident and check the report detail — the question should appear</li>
+    <li>As the resident, type a response and submit</li>
+  </ol>
+  <div class="expected">Moderator's question appears on the report. Resident sees the question and can respond. Response is visible to the moderator when they revisit the report.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-22</span>
+    <span class="scenario-title">Assisted Report (On Behalf of Resident)</span>
+  </div>
+  <ol class="steps">
+    <li>As moderator, navigate to "Assisted Report"</li>
+    <li>Enter resident name, phone (optional), category, community, description, landmark</li>
+    <li>Submit the form</li>
+  </ol>
+  <div class="expected">Report is submitted with a reference number. Form fills the full page width. The report appears in the queue linked to the moderator who submitted it.</div>
+</div>
+
+<!-- 4.7 Institutional -->
+<h3>4.7 Institutional Response</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-23</span>
+    <span class="scenario-title">View &amp; Respond to Incidents</span>
+  </div>
+  <ol class="steps">
+    <li>Log in as institutional staff</li>
+    <li>Open the institutional dashboard</li>
+    <li>View the list of incidents assigned for response</li>
+    <li>Open an incident</li>
+    <li>Update the response status: Open → Acknowledged → Under Investigation → In Progress → Resolved</li>
+    <li>Add a response note at each stage</li>
+  </ol>
+  <div class="expected">Dashboard shows incident counts by status. Each status update is saved and timestamped. Notes are recorded in the incident history. The resident sees status changes on their linked report.</div>
+</div>
+
+<!-- 4.8 Admin -->
+<h3>4.8 Administration</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-24</span>
+    <span class="scenario-title">User Management</span>
+  </div>
+  <ol class="steps">
+    <li>Log in as admin</li>
+    <li>Navigate to User Management</li>
+    <li>View the list of all registered users</li>
+    <li>Filter by role (resident, moderator, institutional_staff, admin)</li>
+    <li>View user details</li>
+  </ol>
+  <div class="expected">User list displays with name, email, role, community, and registration date. Filtering works correctly. User count matches the database.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-25</span>
+    <span class="scenario-title">Analytics Dashboard</span>
+  </div>
+  <ol class="steps">
+    <li>As admin, navigate to Analytics Dashboard</li>
+    <li>View overall statistics (total reports, resolution rate, avg response time)</li>
+    <li>Check category breakdown</li>
+    <li>Check community breakdown</li>
+  </ol>
+  <div class="expected">Statistics reflect actual data in the system. Charts/numbers update as new reports are added. Categories and communities show correct distribution.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-26</span>
+    <span class="scenario-title">Audit Review</span>
+  </div>
+  <ol class="steps">
+    <li>As admin, navigate to Audit Review</li>
+    <li>View the chronological log of system actions</li>
+    <li>Verify that report submissions, status changes, and login events are recorded</li>
+  </ol>
+  <div class="expected">Audit trail shows timestamped entries with actor, action type, and details. All significant system events are logged.</div>
+</div>
+
+<!-- 4.9 Map -->
+<h3>4.9 Community Issues Map</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-27</span>
+    <span class="scenario-title">Map Displays Issues</span>
+  </div>
+  <ol class="steps">
+    <li>Navigate to the Community Issues Map</li>
+    <li>Verify the map loads with OpenStreetMap tiles centred on Blantyre</li>
+    <li>Check that markers appear for reports/incidents with location data</li>
+    <li>Click a marker to see the popup (reference, title, category, community, status)</li>
+    <li>Click "View Details" in the popup</li>
+  </ol>
+  <div class="expected">Map renders with tile layer. Markers appear at correct GPS coordinates. Colours correspond to status. Popup shows accurate details. "View Details" links to the correct incident or report page.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-28</span>
+    <span class="scenario-title">Map Status Filters</span>
+  </div>
+  <ol class="steps">
+    <li>On the map page, click a status filter button (e.g., "open", "in_progress")</li>
+    <li>Verify only markers with that status remain on the map</li>
+    <li>Click "All" to show all markers again</li>
+  </ol>
+  <div class="expected">Filter buttons show counts. Clicking a filter shows only matching markers. "All" restores all markers. Active filter is visually highlighted.</div>
+</div>
+
+<!-- 4.10 Notifications -->
+<h3>4.10 Notifications</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-29</span>
+    <span class="scenario-title">Notification Badge &amp; Centre</span>
+  </div>
+  <ol class="steps">
+    <li>As a resident, check the notification badge in the sidebar</li>
+    <li>Click on Notifications to open the Notification Centre</li>
+    <li>View notification list (status updates, clarification requests, etc.)</li>
+    <li>Click a notification to navigate to the related report/incident</li>
+  </ol>
+  <div class="expected">Badge shows unread count. Notification Centre lists all notifications with timestamps. Clicking navigates to the correct page. Unread count decreases after viewing.</div>
+  <div class="warning">Notifications require the queue worker to be running: <code>php artisan queue:work --queue=notifications,default</code></div>
+</div>
+
+<!-- 4.11 i18n -->
+<h3>4.11 Internationalisation (i18n)</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-30</span>
+    <span class="scenario-title">Full Interface Language Switch</span>
+  </div>
+  <ol class="steps">
+    <li>Log in and navigate through several pages</li>
+    <li>Switch language to Chichewa (NY)</li>
+    <li>Visit these pages and verify all text is in Chichewa:
+      <ul>
+        <li>Dashboard</li>
+        <li>Report Form (New Report)</li>
+        <li>My Reports</li>
+        <li>Help &amp; Support</li>
+        <li>My Account</li>
+        <li>Sidebar navigation labels</li>
+        <li>Footer</li>
+      </ul>
+    </li>
+    <li>Switch back to English and verify</li>
+  </ol>
+  <div class="expected">Every UI label, button, heading, and hint text changes to Chichewa. No English text remains in the interface (data values like report descriptions remain in their original language). Switching back restores English. Preference persists across page navigations and refreshes.</div>
+</div>
+
+<!-- 4.12 Responsiveness -->
+<h3>4.12 Responsiveness</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-31</span>
+    <span class="scenario-title">Desktop / Large Screen</span>
+  </div>
+  <ol class="steps">
+    <li>Open the app on a large monitor (1920px+ width)</li>
+    <li>Navigate through dashboard, reports, moderation, map, analytics</li>
+    <li>Verify content fills the available space without excessive whitespace</li>
+  </ol>
+  <div class="expected">Content stretches to fill up to 1400px. Cards, tables, and grids use the extra space. No narrow column of content with vast white margins on either side.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-32</span>
+    <span class="scenario-title">Tablet (768px–1024px)</span>
+  </div>
+  <ol class="steps">
+    <li>Resize the browser to ~800px width (or use DevTools responsive mode)</li>
+    <li>Navigate through key pages</li>
+    <li>Verify sidebar collapses to hamburger menu</li>
+  </ol>
+  <div class="expected">Sidebar is hidden by default, hamburger button appears. Content takes the full width. Tables scroll horizontally if needed. Forms stack to single column on narrower widths.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-33</span>
+    <span class="scenario-title">Mobile (375px–480px)</span>
+  </div>
+  <ol class="steps">
+    <li>Resize to mobile width or use a phone</li>
+    <li>Test report form, dashboard, notifications, and map</li>
+    <li>Test the hamburger menu opens/closes</li>
+  </ol>
+  <div class="expected">All pages are usable. Forms are single-column. Buttons are full-width and touch-friendly. Map is usable with pinch-to-zoom. No horizontal scrolling on the page body.</div>
+</div>
+
+<!-- 4.13 Account -->
+<h3>4.13 Account Settings</h3>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-34</span>
+    <span class="scenario-title">Change Password</span>
+  </div>
+  <ol class="steps">
+    <li>Go to My Account</li>
+    <li>Enter current password</li>
+    <li>Enter new password (min 8 characters) and confirm</li>
+    <li>Submit</li>
+    <li>Log out and log back in with the new password</li>
+  </ol>
+  <div class="expected">Password updates successfully. Old password no longer works. New password grants access.</div>
+</div>
+
+<div class="scenario no-break">
+  <div class="scenario-header">
+    <span class="scenario-id">TC-35</span>
+    <span class="scenario-title">Notification Preferences</span>
+  </div>
+  <ol class="steps">
+    <li>Go to My Account</li>
+    <li>Toggle notification preferences (email notifications on/off)</li>
+    <li>Save changes</li>
+  </ol>
+  <div class="expected">Preferences save without error. Toggling off email notifications prevents email dispatch for that user.</div>
+</div>
+
+<!-- ============ 5. TEST RESULTS SHEET ============ -->
+<h2>5. Test Results Summary Sheet</h2>
+
+<p>Use this sheet to record pass/fail results during testing. Print this page and check off each test.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:60px">ID</th>
+      <th>Test Case</th>
+      <th style="width:70px">Role</th>
+      <th style="width:60px">Result</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>TC-01</td><td>Landing Page Loads</td><td><span class="role role-guest">Guest</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-02</td><td>Language Switching (Landing)</td><td><span class="role role-guest">Guest</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-03</td><td>Navigation Links</td><td><span class="role role-guest">Guest</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-04</td><td>User Registration</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-05</td><td>Login &amp; Logout</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-06</td><td>Invalid Login</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-07</td><td>MFA Enable &amp; Verify</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-08</td><td>Resident Report Submission</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-09</td><td>Guest Report Submission</td><td><span class="role role-guest">Guest</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-10</td><td>Form Validation</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-11</td><td>Duplicate Prevention</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-12</td><td>Upload Photos</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-13</td><td>View Photos (Lightbox)</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-14</td><td>Photo Validation</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-15</td><td>Remove Photo</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-16</td><td>Capture GPS Location</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-17</td><td>Pin Location on Map</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-18</td><td>Review Report Queue</td><td><span class="role role-moderator">Moderator</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-19</td><td>Review Report — Full Workflow</td><td><span class="role role-moderator">Moderator</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-20</td><td>Create Incident</td><td><span class="role role-moderator">Moderator</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-21</td><td>Request Clarification</td><td><span class="role role-moderator">Moderator</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-22</td><td>Assisted Report</td><td><span class="role role-moderator">Moderator</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-23</td><td>Institutional Response</td><td><span class="role role-institutional">Inst.</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-24</td><td>User Management</td><td><span class="role role-admin">Admin</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-25</td><td>Analytics Dashboard</td><td><span class="role role-admin">Admin</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-26</td><td>Audit Review</td><td><span class="role role-admin">Admin</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-27</td><td>Map Displays Issues</td><td><span class="role role-moderator">Mod.</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-28</td><td>Map Status Filters</td><td><span class="role role-moderator">Mod.</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-29</td><td>Notifications</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-30</td><td>Full i18n Switch</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-31</td><td>Desktop Responsiveness</td><td>Any</td><td>☐</td><td></td></tr>
+    <tr><td>TC-32</td><td>Tablet Responsiveness</td><td>Any</td><td>☐</td><td></td></tr>
+    <tr><td>TC-33</td><td>Mobile Responsiveness</td><td>Any</td><td>☐</td><td></td></tr>
+    <tr><td>TC-34</td><td>Change Password</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+    <tr><td>TC-35</td><td>Notification Preferences</td><td><span class="role role-resident">Resident</span></td><td>☐</td><td></td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 6. SETUP CHECKLIST ============ -->
+<h2>6. Pre-Demo Setup Checklist</h2>
+
+<ul class="checklist">
+  <li class="section-header">Environment</li>
+  <li>XAMPP / MariaDB is running</li>
+  <li>Database <code>cva_db</code> exists and migrations have been run</li>
+  <li>Laravel <code>.env</code> is configured (DB, APP_KEY, MAIL)</li>
+  <li>Client <code>.env</code> is configured (if applicable)</li>
+  <li><code>composer install</code> done in <code>server/</code></li>
+  <li><code>npm install</code> done in <code>client/</code></li>
+
+  <li class="section-header">Services Running</li>
+  <li><code>php artisan serve</code> — backend on port 8000</li>
+  <li><code>npm run dev</code> — frontend on port 5173</li>
+  <li><code>php artisan queue:work</code> — notification worker</li>
+
+  <li class="section-header">Test Data</li>
+  <li>4 test user accounts created (resident, moderator, institutional, admin)</li>
+  <li>Categories seeded (No Water Supply, Low Pressure, Broken Pipe, Contamination, Billing, etc.)</li>
+  <li>Communities seeded (Manase, Nancholi)</li>
+  <li>At least 2-3 sample reports pre-submitted with photos and locations</li>
+  <li>At least 1 incident created from a report</li>
+
+  <li class="section-header">If Sharing via Dev Tunnel</li>
+  <li>VS Code port forwarding enabled on port 5173</li>
+  <li>Port visibility set to "Public"</li>
+  <li>Dev tunnel HTTPS link tested and working</li>
+  <li>Vite config has <code>host: true</code>, <code>allowedHosts: "all"</code>, and <code>hmr: { clientPort: 443 }</code></li>
+
+  <li class="section-header">Hardware / Devices</li>
+  <li>Laptop/desktop for the presenter</li>
+  <li>Projector or screen-share set up</li>
+  <li>Phone or tablet for responsiveness demo (or use browser DevTools)</li>
+  <li>Stable internet connection (for map tiles and dev tunnel)</li>
+</ul>
+
+<!-- ============ 7. TROUBLESHOOTING ============ -->
+<h2>7. Common Issues During Demo</h2>
+
+<table>
+  <thead>
+    <tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>API calls return 404</td>
+      <td>Laravel server not running or wrong API prefix</td>
+      <td>Start <code>php artisan serve</code>. Verify <code>/api/v1/</code> prefix in browser.</td>
+    </tr>
+    <tr>
+      <td>Photos not loading</td>
+      <td>Missing auth token or wrong URL prefix</td>
+      <td>Ensure user is logged in. AuthImage component handles token automatically. Check browser console for errors.</td>
+    </tr>
+    <tr>
+      <td>Map is empty</td>
+      <td>No reports have location data</td>
+      <td>Submit a report and add GPS location or map pin. Reload the map page.</td>
+    </tr>
+    <tr>
+      <td>Notifications not arriving</td>
+      <td>Queue worker not running</td>
+      <td>Start <code>php artisan queue:work --queue=notifications,default</code> in a separate terminal.</td>
+    </tr>
+    <tr>
+      <td>MFA code not received</td>
+      <td>Email not configured in <code>.env</code></td>
+      <td>Check <code>storage/logs/laravel.log</code> for the code. Configure MAIL settings for production use.</td>
+    </tr>
+    <tr>
+      <td>Dev tunnel shows 502</td>
+      <td>Vite not running or not listening on all interfaces</td>
+      <td>Restart <code>npm run dev</code>. Verify output shows <code>Network: http://0.0.0.0:5173</code>.</td>
+    </tr>
+    <tr>
+      <td>Language not switching</td>
+      <td>Missing translation key in en.ts or ny.ts</td>
+      <td>Check browser console for missing key warnings. Add the key to both translation files.</td>
+    </tr>
+    <tr>
+      <td>Database connection error</td>
+      <td>XAMPP MySQL not running</td>
+      <td>Start MySQL in XAMPP Control Panel. Verify <code>.env</code> DB settings.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============ 8. SEED DATA QUERIES ============ -->
+<h2>8. Quick Database Setup Queries</h2>
+
+<p>If you need to quickly seed test data or update roles, run these in your MySQL client (phpMyAdmin or terminal):</p>
+
+<h4>Update User Roles</h4>
+<pre>
+-- Make a user a moderator
+UPDATE users SET role = 'moderator'
+WHERE email = 'moderator@cva-demo.test';
+
+-- Make a user institutional staff
+UPDATE users SET role = 'institutional_staff'
+WHERE email = 'institutional@cva-demo.test';
+
+-- Make a user admin
+UPDATE users SET role = 'admin'
+WHERE email = 'admin@cva-demo.test';
+</pre>
+
+<h4>Seed Categories (if not already seeded)</h4>
+<pre>
+INSERT INTO categories (name, slug, created_at, updated_at) VALUES
+('No Water Supply', 'no-water-supply', NOW(), NOW()),
+('Low Water Pressure', 'low-water-pressure', NOW(), NOW()),
+('Broken Pipe / Leak', 'broken-pipe-leak', NOW(), NOW()),
+('Water Contamination', 'water-contamination', NOW(), NOW()),
+('Billing Dispute', 'billing-dispute', NOW(), NOW()),
+('Meter Problem', 'meter-problem', NOW(), NOW()),
+('Illegal Connection', 'illegal-connection', NOW(), NOW()),
+('Infrastructure Damage', 'infrastructure-damage', NOW(), NOW());
+</pre>
+
+<h4>Seed Communities</h4>
+<pre>
+INSERT INTO communities (name, city, created_at, updated_at) VALUES
+('Manase', 'Blantyre', NOW(), NOW()),
+('Nancholi', 'Blantyre', NOW(), NOW());
+</pre>
+
+<h4>Check System Status</h4>
+<pre>
+-- Count reports by status
+SELECT status, COUNT(*) as count FROM reports GROUP BY status;
+
+-- Count incidents by response status
+SELECT response_status, COUNT(*) as count FROM incidents GROUP BY response_status;
+
+-- Count users by role
+SELECT role, COUNT(*) as count FROM users GROUP BY role;
+
+-- Reports with locations
+SELECT COUNT(*) as reports_with_location FROM report_locations;
+</pre>
+
+<!-- ============ FOOTER ============ -->
+<div style="margin-top: 3rem; padding-top: 1rem; border-top: 2px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 9.5pt;">
+  <p><strong>Community Voice to Action — Demo Plan &amp; Functional Testing Guide</strong></p>
+  <p>Version 1.0 — December 2026 — Blantyre Water-Service Pilot</p>
+  <p>35 Test Cases &bull; 60-Minute Demo Script &bull; 5 Participant Roles</p>
+</div>
+
+</body>
+</html>

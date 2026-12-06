@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { api } from "../../lib/api";
+import AuthImage from "../../components/AuthImage";
 import type { ModerationReport, RelatedMatch, Incident, PaginatedResponse } from "../../types";
 import "../../moderation.css";
 import "../../map.css";
@@ -16,7 +17,7 @@ const REVIEW_LABELS: Record<string, string> = {
   separate: "Separate",
 };
 
-const ATTACHMENT_BASE = "/api/reports";
+const ATTACHMENT_BASE = "/api/v1/reports";
 
 export default function ReviewReport() {
   const { id } = useParams<{ id: string }>();
@@ -251,7 +252,7 @@ export default function ReviewReport() {
               <div className="mod-photo-grid">
                 {report.attachments.map((att) => (
                   <div key={att.id} className="mod-photo-thumb">
-                    <img
+                    <AuthImage
                       src={`${ATTACHMENT_BASE}/${report.id}/attachments/${att.id}/file`}
                       alt={att.original_filename}
                       loading="lazy"

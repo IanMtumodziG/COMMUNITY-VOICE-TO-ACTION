@@ -335,7 +335,8 @@
 /* --- Content Area --- */
 .shell-content {
   flex: 1;
-  padding: 1.25rem 1.5rem 2rem;
+  padding: 1.25rem 2rem 2rem;
+  max-width: 1600px;
 }
 
 /* --- Overlay (mobile) --- */
@@ -396,7 +397,7 @@
 /* ===== M09 — Readiness Tracker ===== */
 
 .readiness-page {
-  max-width: 1120px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
 }
